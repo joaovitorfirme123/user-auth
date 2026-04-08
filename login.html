@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Página de Identificação</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 350px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1c1e21;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4b4f56;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            box-sizing: border-box; /* Garante que o padding não aumente a largura */
+        }
+
+        button {
+            width: 100%;
+            background-color: #0866ff;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0055d4;
+        }
+    </style>
+</head>
+<body>
+    <form action="/login" method="POST">
+        <h2>Entrar</h2>
+        <label for="usuario">Nome de Usuário</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Digite seu nome de usuário" required>
+
+        <label for="senha">Senha Secreta</label>
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+        <label for="corFavorita">Cor Favorita</label>
+        <input type="color" id="corFavorita" name="corFavorita" value="#ffffff">
+
+        <button type="submit">Acessar Sistema</button>
+
+        
+    </form>
+
+    <script>
+    const formulario = document.querySelector('form');
+
+    formulario.onsubmit = async (evento) => {
+        evento.preventDefault(); // Impede a página de recarregar
+
+        // Pega os dados que estão nos inputs
+        const dados = new URLSearchParams(new FormData(formulario));
+
+        // Envia para o servidor
+        const resposta = await fetch('/login', {
+            method: 'POST',
+            body: dados
+        });
+
+        const resultado = await resposta.json();
+
+        if (resultado.sucesso) {
+            alert("Login realizado!");
+            // Aqui está a mágica que você queria!
+            document.body.style.backgroundColor = resultado.cor;
+        } else {
+            alert("Erro no login!");
+        }
+    };
+</script>
+
+</body>
+</html>
